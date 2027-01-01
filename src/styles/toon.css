@@ -1,0 +1,104 @@
+/*
+ * Every page is drawn to match the cartoon portrait:
+ * warm cream paper (or warm black at night), a warm yellow as the
+ * single accent, thick ink outlines and hard "sticker" shadows. One surface
+ * per page; sections no longer alternate. The palette is set on :root while
+ * a toon page is showing, so the navbar, cursor and selection follow it.
+ * Every page opts in with the `toon` class on its outer element.
+ */
+:root:has(.toon) {
+  --accent: #ffd23f;
+  --about-accent: #ffd23f;
+  --ink: #1b1718;
+  --about-ink: #1b1718;
+  --paper: #fbf7f0;
+  --about-paper: #fbf7f0;
+  --on-paper: #1b1718;
+  --body: #5d5456;
+  --about-body: #5d5456;
+  --muted: #c9bfc0;
+  --rule: #3d3537;
+  --rule-light: #ddd3cd;
+  --surface: #231f20;
+  --about-charcoal: #1b1718;
+  --teal: #ffe07a;
+}
+:root[data-theme='night']:has(.toon) {
+  --paper: #1b1718;
+  --on-paper: #fbf7f0;
+  --body: #c9bfc0;
+  --rule-light: #3d3537;
+}
+:root:has(.toon) ::selection { background: rgba(255, 210, 63, 0.4); }
+
+.toon {
+  --t-bg: var(--paper);
+  --t-fg: var(--ink);
+  --t-body: var(--body);
+  --t-rule: var(--rule-light);
+  --t-line: var(--ink);
+  --t-accent-text: #8a5a00;
+  --t-mark: var(--ink);
+  --t-surface: #fff;
+  --t-preview: #fff4d6;
+  --t-shadow: var(--ink);
+  --t-em-color: inherit;
+  --t-em-bg: linear-gradient(transparent 60%, var(--accent) 60%, var(--accent) 90%, transparent 90%);
+  background: var(--t-bg);
+  color: var(--t-fg);
+}
+[data-theme='night'] .toon {
+  --t-bg: var(--ink);
+  --t-fg: #fbf7f0;
+  --t-body: #c9bfc0;
+  --t-rule: var(--rule);
+  --t-line: #fbf7f0;
+  --t-accent-text: #ffe07a;
+  --t-mark: var(--accent);
+  --t-surface: var(--surface);
+  --t-preview: #2a2426;
+  --t-shadow: var(--accent);
+  --t-em-color: var(--accent);
+  --t-em-bg: none;
+}
+.toon .rule-mark { height: 4px; border-radius: 4px; background: var(--t-mark); }
+.toon .contact { background: var(--t-bg); }
+
+/* Sticker buttons: ink outline, hard shadow that the button presses into. */
+.toon .btn:not(.about__more, .project-detail__all) {
+  border: 2px solid var(--t-line);
+  box-shadow: 3px 3px 0 var(--t-shadow);
+  transition: transform 140ms var(--ease-out-cubic), box-shadow 140ms var(--ease-out-cubic),
+    background-color 0.2s ease, color 0.2s ease;
+}
+.toon .btn:not(.about__more, .project-detail__all):hover { opacity: 1; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--t-shadow); }
+.toon .btn:not(.about__more, .project-detail__all):active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--t-shadow); }
+
+/* Highlighted words: yellow marker stroke by day, yellow ink by night. */
+.toon h1 em, .toon h2 em {
+  color: var(--t-em-color);
+  background: var(--t-em-bg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font-style: normal;
+}
+
+/* Contact blocks asked for in ink follow the page surface instead. */
+.toon .contact--dark {
+  --c-fg: var(--t-fg);
+  --c-muted: var(--t-body);
+  --c-rule: var(--t-rule);
+  --c-mark: var(--t-mark);
+  --c-eyebrow: var(--t-accent-text);
+}
+.toon .contact--dark .contact__link-arrow { color: var(--t-accent-text); }
+.toon .contact--dark .contact__link:hover .contact__link-arrow,
+.toon .contact--dark .contact__link:focus-visible .contact__link-arrow { color: var(--ink); }
+
+/* App bar of the detail pages (project, article). */
+.toon .detail-appbar {
+  background: var(--t-bg);
+  color: var(--t-fg);
+  border-bottom: 2px solid var(--t-line);
+}
+.toon .detail-appbar__title { color: var(--t-accent-text); }

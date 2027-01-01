@@ -1,4 +1,0 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_portofolio/view/pages/home/widgets/home_intro_sections.dart';
-
-Widget tabletBody(BuildContext context, double width, double height, bool isHovered, void Function(bool) onHoverChanged) => homeHero(context, width, height);

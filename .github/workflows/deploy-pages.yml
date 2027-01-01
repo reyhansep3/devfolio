@@ -1,4 +1,4 @@
-name: Deploy Flutter Web
+name: Deploy React Web
 
 on:
   push:
@@ -24,18 +24,19 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install Flutter
-        uses: subosito/flutter-action@v2
+      - name: Install Node
+        uses: actions/setup-node@v4
         with:
-          channel: stable
-          flutter-version: 3.47.6
-          cache: true
+          node-version: 22
+          cache: npm
 
       - name: Install dependencies
-        run: flutter pub get
+        run: npm ci
 
       - name: Build website
-        run: flutter build web --release --base-href /devfolio/
+        env:
+          VITE_CHAT_WS_URL: ${{ vars.CHAT_WS_URL }}
+        run: npm run build
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -43,7 +44,7 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          path: build/web
+          path: dist
 
       - name: Deploy website
         id: deployment

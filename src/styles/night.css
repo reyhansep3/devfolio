@@ -1,0 +1,83 @@
+/*
+ * Night mode. The ink sections keep their colour; every paper section drops
+ * to a near-black green that sits below ink, so the page still alternates
+ * between two depths. Lime stays the single accent.
+ */
+:root[data-theme='night'] {
+  --paper: #0d0f0d;
+  --on-paper: #ecece6;
+  --body: #a4aaa1;
+  --rule-light: #343b34;
+  color-scheme: dark;
+}
+
+/* Colours ease across while the theme is changing, and only then. */
+.theme-switching *:not(.reveal, .theme-toggle, .theme-toggle *),
+.theme-switching *:not(.theme-toggle *)::before,
+.theme-switching *:not(.theme-toggle *)::after {
+  transition: background-color 380ms ease, color 380ms ease, border-color 380ms ease, fill 380ms ease,
+    stroke 380ms ease !important;
+}
+.theme-switching body { transition: background-color 380ms ease; }
+
+/* ── Shell ───────────────────────────────────────────────────────────── */
+[data-theme='night'] .resume-btn--on-light { background: var(--accent); color: var(--ink); }
+[data-theme='night'] .site--light .appbar,
+[data-theme='night'] .site--light .appbar .brand__dev { color: #fff; }
+[data-theme='night'] .site--light .appbar .brand__s3p { color: var(--accent); }
+
+/* ── Home: about ─────────────────────────────────────────────────────── */
+[data-theme='night'] .about {
+  --about-paper: #0d0f0d;
+  --about-ink: #ecece6;
+  --about-body: #a4aaa1;
+  --about-charcoal: #1b1f1b;
+}
+[data-theme='night'] .about__pill { color: #141413; }
+[data-theme='night'] .about__steps { border: 1px solid var(--rule-light); }
+[data-theme='night'] .about__step h3 { color: #ecece6; }
+/* The phone is a device with its own screen; it keeps its colours. */
+[data-theme='night'] .phone {
+  --about-paper: #f1efe8;
+  --about-ink: #141413;
+  --about-body: #4c4c47;
+  --about-charcoal: #252523;
+}
+
+/* ── Contact ─────────────────────────────────────────────────────────── */
+[data-theme='night'] .contact--light .contact__mail,
+[data-theme='night'] .contact--light:not(.contact--home) .contact__social--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+[data-theme='night'] .contact--light .contact__eyebrow { color: var(--accent); }
+[data-theme='night'] .contact--light .contact__mark,
+[data-theme='night'] .contact--light .contact__link-arrow { color: var(--accent); }
+[data-theme='night'] .contact--light .contact__mark { background: var(--accent); }
+[data-theme='night'] .contact--light .contact__link:hover .contact__link-arrow,
+[data-theme='night'] .contact--light .contact__link:focus-visible .contact__link-arrow { color: var(--ink); }
+
+/* ── Section heads on former paper ───────────────────────────────────── */
+[data-theme='night'] .archive-hero .eyebrow,
+[data-theme='night'] .section-head:not(.section-head--dark) .eyebrow,
+[data-theme='night'] .journal__eyebrow,
+[data-theme='night'] .project-detail__body .eyebrow,
+[data-theme='night'] .article-section__number { color: var(--accent); }
+[data-theme='night'] .archive-hero .rule-mark,
+[data-theme='night'] .section-head:not(.section-head--dark) .rule-mark,
+[data-theme='night'] .journal__mark { background: var(--accent); }
+[data-theme='night'] .experience__points li::before,
+[data-theme='night'] .project-detail__highlights svg { background-color: transparent; color: var(--accent); }
+[data-theme='night'] .experience__points li::before { background: var(--accent); }
+
+/* ── Project detail ──────────────────────────────────────────────────── */
+[data-theme='night'] .project-detail__link:not(.project-detail__link--secondary) {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* ── Article ─────────────────────────────────────────────────────────── */
+[data-theme='night'] .article-question { background: #2b2414; border-left-color: var(--accent); }
+[data-theme='night'] .article-comparison > div { background: var(--surface); border-color: var(--rule); }
+[data-theme='night'] .article-code { background: var(--ink); border: 1px solid var(--rule-light); }

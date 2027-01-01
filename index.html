@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Reyhan Septri Asta — Flutter Mobile Developer Portfolio" />
+    <meta name="theme-color" content="#151715" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="s3p/devfolio" />
+    <link rel="apple-touch-icon" href="icons/Icon-192.png?v=r3y" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=r3y" />
+    <link rel="manifest" href="manifest.json?v=r3y" />
+    <title>s3p/devfolio</title>
+    <style>
+      html, body { margin: 0; background: #151715; }
+    </style>
+    <script>
+      try {
+        if (localStorage.getItem('devfolio-theme') === 'night') document.documentElement.dataset.theme = 'night'
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

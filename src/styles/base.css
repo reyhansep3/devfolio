@@ -1,0 +1,178 @@
+@font-face { font-family: 'Poppins'; src: url('../assets/fonts/Poppins-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../assets/fonts/Poppins-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../assets/fonts/Poppins-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../assets/fonts/Poppins-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('../assets/fonts/SpaceMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('../assets/fonts/SpaceMono-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'vcr_osd_mono'; src: url('../assets/fonts/vcr_osd_mono.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --ink: #151715;
+  --paper: #f0f0eb;
+  --accent: #c8f55a;
+  --muted: #b9bdb6;
+  --body: #515850;
+  --rule: #424a42;
+  --rule-light: #b9bdb6;
+  --surface: #202420;
+  --teal: #64ffda;
+  /* Text, marks and outlines drawn on a paper section. */
+  --on-paper: var(--ink);
+
+  /* About / phone palette */
+  --about-paper: #f1efe8;
+  --about-ink: #141413;
+  --about-accent: #c8f03c;
+  --about-charcoal: #252523;
+  --about-body: #4c4c47;
+  --about-muted: #d1d1c9;
+
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', var(--font-sans);
+  --font-text: 'Inter Variable', 'Inter', var(--font-sans);
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-vcr: 'vcr_osd_mono', ui-monospace, monospace;
+
+  --navbar-height: 80px;
+  --appbar-height: 56px;
+  /* Horizontal page inset: 9% of the viewport on desktop/tablet. */
+  --inset: 9vw;
+
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@media (max-width: 799.98px) {
+  :root { --inset: 24px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; overflow-x: clip; }
+
+body {
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection { background: rgba(200, 245, 90, 0.4); }
+
+h1, h2, h3, h4, p, figure { margin: 0; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Small-caps style label used above every headline. */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.3px;
+  white-space: pre-wrap;
+}
+/* Headlines carry their own line breaks. */
+.display {
+  font-weight: 700;
+  white-space: pre-line;
+}
+.rule-mark { width: 58px; height: 3px; background: var(--accent); }
+
+/* Pill buttons (Material filled / outlined equivalents). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 21px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.btn svg { flex: none; }
+.btn:hover { opacity: 0.88; }
+
+/* One-shot fade and slide as content approaches the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateX(var(--reveal-x, -8%));
+  transition:
+    opacity var(--reveal-duration, 480ms) linear var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 480ms) var(--ease-out-cubic) var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal.is-instant { transition: none; }
+
+.page-loading { min-height: 100vh; background: var(--ink); }
+
+.notice-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #fff;
+  color: var(--ink);
+}
+.notice-page a { color: #5b6b2a; font-weight: 500; padding: 12px; }
+
+/* Decorative pointer. Never receives events. */
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cursor-dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1px solid var(--ink);
+  will-change: transform;
+}
+.cursor-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 800px) {
+  body.custom-cursor-ready, body.custom-cursor-ready * { cursor: none !important; }
+}
+
+/* Shared-element morph between the home phone and the fullscreen phone. */
+::view-transition-group(phone-preview),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 550ms;
+  animation-timing-function: var(--ease-in-out-cubic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

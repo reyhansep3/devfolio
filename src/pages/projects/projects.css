@@ -1,0 +1,216 @@
+/*
+ * Project archive and detail, drawn in the same toon style as Home (see
+ * styles/toon.css): one surface per theme, ink outlines, sticker shadows,
+ * yellow accent.
+ */
+
+/* ── Archive hero ────────────────────────────────────────────────────── */
+.archive { background: var(--t-bg); color: var(--t-fg); }
+.archive-hero {
+  min-height: 100vh;
+  padding: 140px 7.5vw 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 6vw, 96px);
+}
+.archive-hero__copy { flex: 0 1 680px; min-width: 0; }
+.archive-hero__aside { flex: 0 1 360px; min-width: 0; }
+.archive-hero .eyebrow { color: var(--t-accent-text); letter-spacing: 1.2px; }
+.archive-hero h1 { margin: 27px 0 28px; font-size: 76px; line-height: 1.07; letter-spacing: -2.6px; }
+/* The count is a fat yellow sticker numeral with an ink outline. */
+.archive-hero__count {
+  display: inline-block;
+  color: var(--accent);
+  -webkit-text-stroke: 3px var(--t-line);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--t-line);
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -4px;
+  transform: rotate(-4deg);
+}
+/* Night: a cream outline on yellow glares against the dark page. Cut the
+   numeral out with the page colour and drop a deep amber shadow instead. */
+[data-theme='night'] .archive-hero__count {
+  -webkit-text-stroke-color: var(--t-bg);
+  text-shadow: 5px 5px 0 #7a5c0c;
+}
+.archive-hero__aside .eyebrow { margin-top: 18px; }
+.archive-hero__lead { margin-top: 20px; max-width: 390px; color: var(--t-body); font-size: 16px; line-height: 1.75; }
+
+@media (max-width: 1179.98px) {
+  .archive-hero { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 56px; padding-inline: var(--inset); }
+  .archive-hero__copy, .archive-hero__aside { flex: none; width: 100%; }
+  .archive-hero h1 { font-size: 57px; }
+}
+
+/* ── Index ───────────────────────────────────────────────────────────── */
+.archive-index { padding: 40px var(--inset) 110px; }
+.archive-index__eyebrow { color: var(--t-accent-text); }
+.archive-index__list { margin-top: 40px; display: flex; flex-direction: column; gap: 36px; }
+
+.archive-card {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--t-line);
+  border-radius: 24px;
+  background: var(--t-surface);
+  box-shadow: 6px 6px 0 var(--t-shadow);
+  overflow: hidden;
+  transition: transform 200ms var(--ease-out-cubic), box-shadow 200ms var(--ease-out-cubic);
+}
+.archive-card:nth-child(even) { flex-direction: row-reverse; }
+.archive-card:hover, .archive-card:focus-visible {
+  transform: translate(-3px, -3px) rotate(-0.4deg);
+  box-shadow: 9px 9px 0 var(--accent);
+}
+.archive-card:nth-child(even):hover, .archive-card:nth-child(even):focus-visible { transform: translate(-3px, -3px) rotate(0.4deg); }
+.archive-card__preview {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  min-height: 310px;
+  background: var(--t-preview);
+  overflow: hidden;
+  border-right: 2px solid var(--t-line);
+}
+.archive-card:nth-child(even) .archive-card__preview { border-right: 0; border-left: 2px solid var(--t-line); }
+/* The picture fills its whole half of the card. */
+.archive-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease-out-cubic);
+}
+/* Store banners keep their headline, which sits on the left. */
+.archive-card__image--banner { object-position: left center; }
+/* These graphics carry their own thin rounded frame; zoom past it. */
+.archive-card__image--card { transform: scale(1.06); }
+.archive-card:hover .archive-card__image { transform: scale(1.04); }
+.archive-card:hover .archive-card__image--card { transform: scale(1.1); }
+.archive-card__details { flex: 1; min-width: 0; padding: 40px; align-self: center; }
+.archive-card__details .eyebrow { color: var(--t-accent-text); letter-spacing: 1.2px; }
+.archive-card__details h3 { margin-top: 17px; font-size: 37px; font-weight: 700; letter-spacing: -1.3px; }
+.archive-card__description { margin-top: 12px; color: var(--t-body); font-size: 14px; line-height: 1.7; }
+.archive-card__tools { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-card__tools li { padding: 6px 12px; border: 1.5px solid var(--t-line); border-radius: 999px; font-size: 12px; }
+.archive-card__cta {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 2px solid var(--t-line);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 799.98px) {
+  .archive-hero { min-height: 0; padding-top: 76px; padding-bottom: 56px; gap: 44px; }
+  .archive-hero h1 { font-size: 43px; }
+  .archive-hero__count { font-size: 84px; }
+  .archive-hero__lead { font-size: 14px; }
+
+  .archive-index { padding-top: 24px; padding-bottom: 88px; }
+  .archive-index__list { margin-top: 28px; gap: 28px; }
+  .archive-card, .archive-card:nth-child(even) { flex-direction: column; align-items: stretch; }
+  .archive-card__preview, .archive-card:nth-child(even) .archive-card__preview {
+    flex: none;
+    height: 210px;
+    border: 0;
+    border-bottom: 2px solid var(--t-line);
+  }
+  .archive-card__details { flex: none; padding: 24px; }
+  .archive-card__details h3 { font-size: 27px; }
+  .archive-card__description { font-size: 13px; }
+}
+
+/* ── Project detail ──────────────────────────────────────────────────── */
+.project-detail {
+  --detail-inset: clamp(64px, 9vw, 160px);
+  min-height: 100vh;
+  background: var(--t-bg);
+  color: var(--t-fg);
+}
+.project-detail__inner { max-width: 1220px; margin: 0 auto; }
+.project-detail__hero { padding: 80px var(--detail-inset) 40px; }
+.project-detail__hero .eyebrow { color: var(--t-accent-text); letter-spacing: 1.2px; }
+.project-detail__hero h1 { margin-top: 24px; font-size: 76px; font-weight: 700; line-height: 1.08; letter-spacing: -2.5px; }
+.project-detail__lead { margin-top: 20px; max-width: 720px; color: var(--t-body); font-size: 19px; line-height: 1.65; }
+.project-detail__figure {
+  margin-top: 40px;
+  padding: 16px;
+  aspect-ratio: 2.4;
+  border: 2px solid var(--t-line);
+  border-radius: 24px;
+  background: var(--t-preview);
+  box-shadow: 8px 8px 0 var(--t-shadow);
+  overflow: hidden;
+}
+.project-detail__figure--wide { aspect-ratio: 1024 / 500; }
+.project-detail__figure img { width: 100%; height: 100%; object-fit: contain; }
+
+.project-detail__body { padding: 70px var(--detail-inset) 110px; }
+.project-detail__columns { display: flex; align-items: flex-start; gap: 72px; }
+.project-detail__story { flex: 6; min-width: 0; }
+.project-detail__facts {
+  flex: 4;
+  min-width: 0;
+  padding: 28px;
+  border: 2px solid var(--t-line);
+  border-radius: 24px;
+  background: var(--t-surface);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+.project-detail__body .eyebrow { color: var(--t-accent-text); letter-spacing: 1.2px; }
+.project-detail__story h2 { margin-top: 19px; font-size: 34px; font-weight: 700; line-height: 1.2; letter-spacing: -1px; }
+.project-detail__overview { margin-top: 20px; color: var(--t-body); font-size: 16px; line-height: 1.85; }
+.project-detail__does { margin-top: 52px; }
+.project-detail__highlights { margin: 20px 0 0; padding: 0; list-style: none; }
+.project-detail__highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 16px;
+  color: var(--t-body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+/* Prefixed so it outranks the older night-mode rule for these icons. */
+.toon .project-detail__highlights svg {
+  flex: none;
+  box-sizing: content-box;
+  margin-top: 2px;
+  padding: 3px;
+  border: 1.5px solid var(--t-line);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+}
+.project-detail__tools { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.project-detail__tools li { padding: 7px 12px; border: 1.5px solid var(--t-line); border-radius: 999px; font-size: 12px; }
+.project-detail__facts .btn { display: flex; width: fit-content; }
+.project-detail__link { margin-top: 30px; padding: 14px 18px; background: var(--accent); color: var(--ink); }
+.project-detail__link--secondary { margin-top: 12px; background: transparent; color: var(--t-fg); }
+.project-detail__all { margin-top: 14px; padding: 12px; color: var(--t-fg); }
+.project-detail__all:hover { color: var(--t-accent-text); }
+
+@media (max-width: 799.98px) {
+  .project-detail { --detail-inset: 24px; }
+  .project-detail__hero { padding-top: 48px; padding-bottom: 24px; }
+  .project-detail__hero h1 { font-size: 44px; }
+  .project-detail__lead { font-size: 15px; }
+  .project-detail__figure { aspect-ratio: 1.6; padding: 10px; }
+  .project-detail__figure--wide { aspect-ratio: 1024 / 500; }
+  .project-detail__body { padding-top: 48px; padding-bottom: 85px; }
+  .project-detail__columns { flex-direction: column; gap: 52px; }
+  .project-detail__story, .project-detail__facts { flex: none; width: 100%; }
+}
