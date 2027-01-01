@@ -4,9 +4,14 @@ import MessyLine from './MessyLine.jsx'
 import PhoneWidget from './PhoneWidget.jsx'
 import Routine from './Routine.jsx'
 
+// "Who I am" (intro + phone chat) is hidden until the live chat is in use.
+// Set to true to bring it back.
+const SHOW_WHO_I_AM = false
+
 export default function About() {
   return (
-    <section className="about">
+    <section className={`about${SHOW_WHO_I_AM ? '' : ' about--no-intro'}`}>
+      {SHOW_WHO_I_AM && (
       <div className="about__intro">
         <Reveal className="about__phone">
           <PhoneWidget />
@@ -28,6 +33,7 @@ export default function About() {
           </Link>
         </Reveal>
       </div>
+      )}
 
       <Routine />
     </section>

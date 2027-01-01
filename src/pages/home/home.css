@@ -207,6 +207,8 @@
 
 /* ── How I operate: a trail that draws itself, with a mug riding along ─ */
 .routine { margin: 150px auto 0; max-width: 1040px; }
+/* With "Who I am" hidden the routine opens the section. */
+.about--no-intro .routine { margin-top: 0; }
 .routine__head { text-align: center; }
 .routine__eyebrow { color: var(--t-accent-text); font-size: 12px; font-weight: 600; letter-spacing: 1.6px; }
 .routine__title {
@@ -374,6 +376,7 @@
   .about__intro { flex-direction: column; align-items: stretch; gap: 56px; }
   .about__phone, .about__copy { flex: none; width: 100%; }
   .routine { margin-top: 110px; }
+  .about--no-intro .routine { margin-top: 0; }
 }
 @media (max-width: 799.98px) {
   .routine__head { text-align: left; }
